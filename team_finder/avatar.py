@@ -4,22 +4,13 @@ import random
 from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw, ImageFont
 
-AVATAR_COLORS = [
-    (176, 196, 222),
-    (188, 210, 238),
-    (205, 192, 176),
-    (176, 205, 176),
-    (210, 180, 200),
-    (180, 200, 210),
-    (200, 190, 170),
-    (170, 190, 200),
-]
+from team_finder.constants import AVATAR_COLORS, AVATAR_IMAGE_SIZE
 
 
 def generate_avatar_file(name: str) -> ContentFile:
-    letter = (name[0].upper() if name else "?")
+    letter = name[0].upper() if name else "?"
     bg_color = random.choice(AVATAR_COLORS)
-    size = 128
+    size = AVATAR_IMAGE_SIZE
     image = Image.new("RGB", (size, size), bg_color)
     draw = ImageDraw.Draw(image)
     try:

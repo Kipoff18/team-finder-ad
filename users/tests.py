@@ -23,12 +23,12 @@ class TeamFinderTests(TestCase):
         self.client = Client()
 
     def test_project_list_page(self):
-        response = self.client.get("/projects/list/")
+        response = self.client.get(reverse("projects:list"))
         self.assertEqual(response.status_code, 200)
 
     def test_register_and_login(self):
         response = self.client.post(
-            "/users/register/",
+            reverse("users:register"),
             {
                 "name": "New",
                 "surname": "User",
@@ -37,12 +37,14 @@ class TeamFinderTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.url, "/users/login/")
+        self.assertEqual(response.url, reverse("users:login"))
         self.assertTrue(User.objects.filter(email="new@example.com").exists())
 
     def test_toggle_favorite(self):
         self.client.login(username="test@example.com", password="password123")
-        response = self.client.post(f"/projects/{self.project.id}/toggle-favorite/")
+        response = self.client.post(
+            reverse("projects:toggle_favorite", kwargs={"project_id": self.project.pk}),
+        )
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertTrue(data["favorited"])

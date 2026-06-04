@@ -1,6 +1,6 @@
 from django.contrib.auth.models import BaseUserManager
 
-from users.utils import generate_avatar_file
+from team_finder.avatar import generate_avatar_file
 
 
 class UserManager(BaseUserManager):

@@ -21,7 +21,6 @@ def normalize_phone(value):
 
 
 def phone_lookup_variants(value):
-    """Варианты номера для проверки уникальности (8... и +7...)."""
     normalized = normalize_phone(value)
     variants = {normalized}
     if normalized.startswith("+7") and len(normalized) == 12:
